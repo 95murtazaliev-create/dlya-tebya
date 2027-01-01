@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Для тебя ❤️</title>
+    <meta name="description" content="Маленький сюрприз для тебя ❤️">
+    <meta name="robots" content="noindex, nofollow">
+    <meta property="og:title" content="Ты — особенная ❤️">
+    <meta property="og:description" content="Я создал эту страничку специально для тебя.">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❤️</text></svg>">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-content">
+            <span class="small-text">НЕБОЛЬШОЙ СЮРПРИЗ ДЛЯ ТЕБЯ</span>
+            <h1>Ты — особенная ❤️</h1>
+            <p>Я создал эту маленькую страничку специально для тебя.</p>
+            <a href="#about" class="main-button">Открыть сюрприз ↓</a>
+        </div>
+        <div class="heart heart-one" aria-hidden="true">♡</div>
+        <div class="heart heart-two" aria-hidden="true">♡</div>
+    </header>
+
+    <section class="about" id="about">
+        <span class="section-label">НЕСКОЛЬКО СЛОВ</span>
+        <h2>Знаешь, что я хочу тебе сказать?</h2>
+        <p class="about-text">
+            Я просто хотел сделать для тебя что-то особенное.
+            Иногда даже самые простые моменты становятся
+            прекрасными, когда они связаны с тобой.
+            Спасибо, что ты есть в моей жизни ❤️
+        </p>
+    </section>
+
+    <section class="gallery">
+        <span class="section-label">НАШИ МОМЕНТЫ</span>
+        <h2>Маленькая коллекция воспоминаний</h2>
+
+        <div class="photos">
+            <div class="photo-card">
+                <img src="77153.jpg" alt="Наше фото"
+                     loading="lazy"
+                     onerror="this.style.display='none'; this.parentElement.classList.add('no-photo')">
+                <p>Этот момент ❤️</p>
+            </div>
+
+            <div class="photo-card">
+                <img src="52737.jpg" alt="Наше фото"
+                     loading="lazy"
+                     onerror="this.style.display='none'; this.parentElement.classList.add('no-photo')">
+                <p>Одно из любимых воспоминаний</p>
+            </div>
+
+            <div class="photo-card">
+                <img src="87115.jpg" alt="Наше фото"
+                     loading="lazy"
+                     onerror="this.style.display='none'; this.parentElement.classList.add('no-photo')">
+                <p>Просто прекрасный день</p>
+            </div>
+
+            <div class="photo-card">
+                <img src="62514.jpg" alt="Наше фото"
+                     loading="lazy"
+                     onerror="this.style.display='none'; this.parentElement.classList.add('no-photo')">
+                <p>И ещё один особенный момент</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="message">
+        <div class="message-card">
+            <span class="big-heart" aria-hidden="true">♡</span>
+            <h2>И напоследок...</h2>
+            <p>
+                Я надеюсь, что эта маленькая страничка
+                подарит тебе улыбку.
+                Ты заслуживаешь много счастья,
+                тепла и самых прекрасных моментов.
+            </p>
+            <span class="signature">С теплом, от меня ❤️</span>
+        </div>
+    </section>
+
+    <footer>
+        Сделано с любовью ❤️
+    </footer>
+
+    <script>
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('visible');
+                    io.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.about, .gallery, .message-card, .photo-card')
+            .forEach(el => {
+                el.classList.add('reveal');
+                io.observe(el);
+            });
+    </script>
+
+</body>
+</html>
